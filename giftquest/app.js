@@ -116,6 +116,49 @@ function personEmail(id) {
   const p = state.people.find(x => x.id === id);
   return p ? p.email : '';
 }
+function personBank(id) {
+  const p = state.people.find(x => x.id === id);
+  return (p && p.bankName) ? {
+    bank: p.bankName, accountName: p.accountName || p.name,
+    accountNumber: p.accountNumber, branchCode: p.branchCode,
+  } : CFG.BANKING;
+}
+
+/* ─── Pledge + mark-paid (manual EFT flow) ───────────────────────────────── */
+async function pledge() {
+  const gr = currentGroup();
+  if (!gr) { toast('Pick a gift pool first'); return; }
+  const payerName = document.getElementById('pledgeName').value.trim();
+  const amount = parseInt(document.getElementById('pledgeAmount').value);
+  if (!payerName) { toast('Please enter your name'); return; }
+  if (!amount) { toast('Please enter an amount in Rands'); return; }
+  const c = { id: 'c' + Date.now(), personId: gr.person, person: payerName, event: gr.event, amount, done: false };
+  await saveContribution(c);
+  toast(`🤝 Pledged ${rand(amount)} — EFT ${rand(amount)} to ${personBank(gr.person).bank} using your name as reference, then Mark paid.`);
+  render();
+}
+
+async function markPaid(contribId, personId, event) {
+  const c = state.contributions.find(x => x.id === contribId);
+  if (!c) return;
+  c.done = true;
+  if (CFG.N8N_BASE) {
+    try {
+      await apiRequest({ action: 'mark-done', id: contribId, personId, event });
+    } catch (e) { console.warn('mark-done failed', e); }
+    // Email the recipient so they can check their bank
+    try {
+      await apiRequest({
+        action: 'notify-paid',
+        recipient: personEmail(personId), recipientName: personName(personId),
+        payer: c.person || c.payerName, amount: c.amount, event,
+        message: `💸 ${c.person || 'Someone'} marked their ${rand(c.amount)} contribution to your ${event} fund as PAID. Please check your bank account — EFTs usually reflect within 2–3 working days.`
+      });
+    } catch (e) { console.warn('notify-paid failed', e); }
+  }
+  toast(`✅ Marked paid — ${personName(personId)} has been emailed to check their bank.`);
+  render();
+}
 
 /* ─── Three.js scene ─────────────────────────────────────────────────────── */
 const canvas = document.getElementById('bg');
@@ -429,9 +472,9 @@ function renderContribute() {
     .map(c => `
     <div class="contrib-item ${c.done ? 'done' : ''}">
       <span class="who">${c.person || c.payerName || 'Someone'}</span>
-      <span>${rand(c.amount)} ${c.done ? '✅ paid' : '⏳ pending'}</span>
+      <span>${rand(c.amount)} ${c.done ? '✅ paid' : `⏳ pledged <button class="mark-paid" onclick="markPaid('${c.id}','${gr.person}','${gr.event}')">✔ Mark paid</button>`}</span>
     </div>`).join('');
-  const payUrl = `pay.html?personId=${encodeURIComponent(gr.person)}&person=${encodeURIComponent(personName(gr.person))}&event=${gr.event}&target=${gr.target}&raised=${raised}${state.shareToken ? '&share=' + encodeURIComponent(state.shareToken) : ''}${!state.shareToken && GROUP_KEY ? '#group=' + encodeURIComponent(GROUP_KEY) : ''}`;
+
   el.innerHTML = `<h2>💸 Contribute to ${personName(gr.person)}'s ${gr.event === 'birthday' ? 'birthday' : 'Christmas'} fund</h2>
     ${state.private ? '<p style="font-size:.8rem;color:#ffd166;margin-bottom:10px">🔒 Only this gift pool is shared with you.</p>' : '<button class="btn btn-blue" style="width:100%;margin-bottom:12px" onclick="copyPrivateLink()">🔗 Copy private gift link</button>'}
     <div style="opacity:.8;margin-bottom:8px;font-size:.85rem">Their wish list:
@@ -443,13 +486,21 @@ function renderContribute() {
     <div class="stat-row short"><span>Still needed</span><span class="val">${rand(short)}</span></div>
     <div class="progress-wrap"><div class="progress-fill" style="width:${pct}%"></div></div>
     <div class="banking">
-      <div class="row"><span>Bank</span><span>${CFG.BANKING.bank}</span></div>
-      <div class="row"><span>Account name</span><span>${CFG.BANKING.accountName}</span></div>
-      <div class="row"><span>Account no.</span><span>${CFG.BANKING.accountNumber}</span></div>
-      <div class="row"><span>Branch code</span><span>${CFG.BANKING.branchCode}</span></div>
-      <div class="row"><span>Reference</span><span>${CFG.BANKING.reference}</span></div>
+      <div class="row"><span>Bank</span><span>${personBank(gr.person).bank}</span></div>
+      <div class="row"><span>Account name</span><span>${personBank(gr.person).accountName}</span></div>
+      <div class="row"><span>Account no.</span><span>${personBank(gr.person).accountNumber}</span></div>
+      <div class="row"><span>Branch code</span><span>${personBank(gr.person).branchCode}</span></div>
+      <div class="row"><span>Reference</span><span>Your name</span></div>
     </div>
-    <a href="${payUrl}" class="btn btn-gold" style="width:100%;margin-top:12px;text-align:center">💳 Pay with PayFast</a>
+    <div style="margin-top:12px">
+      <div class="field"><label>Your name</label><input id="pledgeName" placeholder="e.g. Thandi"></div>
+      <div class="field"><label>Amount (Rands)</label><input id="pledgeAmount" type="number" min="1" step="1" placeholder="e.g. 250"></div>
+      <div style="display:flex;gap:6px;margin-bottom:8px">
+        ${[50,100,250,500].map(v => `<button class="btn btn-blue" style="flex:1;padding:8px 0" onclick="document.getElementById('pledgeAmount').value=${v}">R${v}</button>`).join('')}
+      </div>
+      <button class="btn btn-gold" style="width:100%" onclick="pledge()">🤝 Pledge this amount</button>
+      <div style="font-size:.75rem;opacity:.6;margin-top:8px;line-height:1.5">Pledge first, then do an EFT to the account above using your name as the reference. Once the money's gone through, hit “Mark paid” on your pledge — ${personName(gr.person)} gets an email to check their bank.</div>
+    </div>
     <div class="contrib-list" style="margin-top:12px">${list || '<div style="opacity:.5;font-size:.8rem">No contributions yet — be the first!</div>'}</div>
     ${short > 0 ? `<div style="margin-top:12px;padding:10px;background:rgba(255,107,107,.15);border-radius:10px;font-size:.8rem">
       ⚠️ There's a ${rand(short)} shortfall. ${personName(gr.person)} can top up the remainder, or the group can keep contributing.</div>` : ''}`;
