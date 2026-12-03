@@ -138,6 +138,19 @@ async function pledge() {
   render();
 }
 
+async function removePledge(contribId, personId, event) {
+  const c = state.contributions.find(x => x.id === contribId);
+  if (!c) return;
+  if (!confirm(`Remove your ${rand(c.amount)} pledge${c.done ? ' (already marked paid)' : ''}?`)) return;
+  state.contributions = state.contributions.filter(x => x.id !== contribId);
+  if (CFG.N8N_BASE) {
+    try { await apiRequest({ action: 'remove-pledge', id: contribId, personId, event }); }
+    catch (e) { console.warn('remove-pledge failed', e); }
+  }
+  toast(`🗑 Pledge removed${c.done ? ' — tell ' + personName(personId) + ' to expect no EFT' : ''}.`);
+  render();
+}
+
 async function markPaid(contribId, personId, event) {
   const c = state.contributions.find(x => x.id === contribId);
   if (!c) return;
@@ -472,7 +485,7 @@ function renderContribute() {
     .map(c => `
     <div class="contrib-item ${c.done ? 'done' : ''}">
       <span class="who">${c.person || c.payerName || 'Someone'}</span>
-      <span>${rand(c.amount)} ${c.done ? '✅ paid' : `⏳ pledged <button class="mark-paid" onclick="markPaid('${c.id}','${gr.person}','${gr.event}')">✔ Mark paid</button>`}</span>
+      <span>${rand(c.amount)} ${c.done ? '✅ paid <button class="remove-btn" onclick="removePledge(\'' + c.id + '\',\'' + gr.person + '\',\'' + gr.event + '\')">🗑</button>' : `⏳ pledged <button class="mark-paid" onclick="markPaid('${c.id}','${gr.person}','${gr.event}')">✔ Mark paid</button> <button class="remove-btn" onclick="removePledge('${c.id}','${gr.person}','${gr.event}')">🗑 Undo</button>`}</span>
     </div>`).join('');
 
   el.innerHTML = `<h2>💸 Contribute to ${personName(gr.person)}'s ${gr.event === 'birthday' ? 'birthday' : 'Christmas'} fund</h2>
