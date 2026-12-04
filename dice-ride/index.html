@@ -146,7 +146,7 @@ const ROUTES = [
     {name:'Paarl boutique hotel', plat:'hotel', q:'Paarl, South Africa', note:'Right under the rock.'}],
    todo:['🪨 Climb or picnic at Paarl Rock','🏛️ Afrikaans Language Monument','🧀 Farm-stall breakfast','🍇 A tasting at a boutique estate','🌌 Stargazing from the stoep']},
  { n:4, emoji:'🌼', name:'Darling & Yzerfontein', road:'N7 → R27 / R315 West Coast', vibe:'Wide skies, wildflowers & tiny-town charm',
-   sky:0xbfe6ff, ground:0xd9c38a, sea:true, accent:'#e6a700', scenery:[['bush',5],['rock',1],['house',1],['lamp',1]],
+   sky:0xbfe6ff, ground:0xd9c38a, sea:true, beach:true, accent:'#e6a700', scenery:[['bush',5],['rock',1],['house',1],['lamp',1]],
    waypoints:['Tokai','Milnerton','Atlantis turn-off','Darling','Yzerfontein'],
    stays:[
     {name:'Darling village cottage', plat:'airbnb', q:'Darling, South Africa', note:'Cosy, quirky, great coffee.'},
@@ -157,7 +157,7 @@ const ROUTES = [
     {name:'Darling boutique hotel', plat:'hotel', q:'Darling, South Africa', note:'Far from the crowds.'}],
    todo:['🎭 Evita se Perron in Darling','🍺 Craft brewery visit','🌸 Wildflower route (Aug–Sep)','🏖️ Long beach walk at Yzerfontein','🦞 Seafood sunset dinner']},
  { n:5, emoji:'🍎', name:'Elgin & Grabouw', road:'N2 → Sir Lowry\'s Pass', vibe:'Apple orchards, cool air and a market full of food',
-   sky:0xa8dcff, ground:0x78b04a, sea:false, accent:'#4caf50', scenery:[['tree',5],['vine',1],['bush',2],['house',1]],
+   sky:0xa8dcff, ground:0x78b04a, sea:false, pass:true, accent:'#4caf50', scenery:[['tree',5],['vine',1],['bush',2],['house',1]],
    waypoints:['Tokai','N2 Interchange','Sir Lowry\'s Pass','Grabouw','Elgin'],
    stays:[
     {name:'Elgin valley farm cottage', plat:'airbnb', q:'Elgin, South Africa', note:'Orchards and fireplaces.'},
@@ -270,6 +270,7 @@ const rideWorld = new THREE.Group(); scene.add(rideWorld); rideWorld.visible=fal
 const groundMat = mat(0x6aa84f);
 const ground = new THREE.Mesh(new THREE.PlaneGeometry(500,500), groundMat); ground.rotation.x=-Math.PI/2; ground.position.y=-.05; ground.receiveShadow=true; rideWorld.add(ground);
 const sea = new THREE.Mesh(new THREE.PlaneGeometry(220,500), new THREE.MeshStandardMaterial({color:0x1b8fd1,roughness:.2,metalness:.2})); sea.rotation.x=-Math.PI/2; sea.position.set(-125,0,0); rideWorld.add(sea);
+const sand = new THREE.Mesh(new THREE.PlaneGeometry(26,500), mat(0xe8d9a0)); sand.rotation.x=-Math.PI/2; sand.position.set(-14,-0.02,0); sand.visible=false; rideWorld.add(sand);
 const road = new THREE.Mesh(new THREE.PlaneGeometry(8,500), mat(0x2b2b2e)); road.rotation.x=-Math.PI/2; road.receiveShadow=true; rideWorld.add(road);
 [-3.8,3.8].forEach(x=>{const l=new THREE.Mesh(new THREE.PlaneGeometry(.15,500), mat(0xffffff)); l.rotation.x=-Math.PI/2; l.position.set(x,.01,0); rideWorld.add(l);});
 const dashes=[]; for(let i=0;i<40;i++){const d=new THREE.Mesh(new THREE.PlaneGeometry(.2,2), mat(0xffd84a)); d.rotation.x=-Math.PI/2; d.position.set(0,.012,-i*6+10); rideWorld.add(d); dashes.push(d);}
@@ -317,7 +318,7 @@ function makeScenery(type,theme){
 function mountainTex(){}
 function setTheme(r){
   scene.background=new THREE.Color(r.sky); scene.fog=new THREE.Fog(r.sky,50,170);
-  groundMat.color.set(r.ground); sea.visible=r.sea;
+  groundMat.color.set(r.ground); sea.visible=r.sea; sand.visible=!!r.beach;
   while(sceneryGroup.children.length) sceneryGroup.remove(sceneryGroup.children[0]);
   sceneryItems=[];
   const bag=r.scenery.flatMap(([t,w])=>Array(w).fill(t));
@@ -326,6 +327,10 @@ function setTheme(r){
     const side=Math.random()<.5?-1:1; if(r.sea&&side<0&&Math.random()<.7) {o.userData.x=-(6+Math.random()*6);} else o.userData.x=side*(6+Math.random()*35);
     o.position.set(o.userData.x,0,-Math.random()*160+10); sceneryGroup.add(o); sceneryItems.push(o);
   }
+  // mountain pass: rocky cliffs hugging both sides of the road (e.g. Sir Lowry's Pass)
+  if(r.pass){ for(let i=0;i<30;i++){ const c=makeScenery('rock',r); const side=i%2?1:-1;
+    c.userData.x=side*(7+Math.random()*4); c.scale.multiplyScalar(1.6);
+    c.position.set(c.userData.x,0,-Math.random()*160+10); sceneryGroup.add(c); sceneryItems.push(c); } }
   // distant mountains
   for(let i=0;i<14;i++){const m=new THREE.Mesh(G.cone,mat(r.sea?0x7d8f9b:0x6f8a6a)); const s=14+Math.random()*16; m.scale.set(s,s*1.4,s); m.position.set(60+Math.random()*60,s*1.1,-Math.random()*160); m.userData.x=m.position.x; m.userData.mtn=true; sceneryGroup.add(m); sceneryItems.push(m);}
 }
@@ -343,6 +348,7 @@ const panel=$('panel'), toastEl=$('toast');
 let platform='airbnb', state='start', route=null, driveMin=0, km=0, p=0, vibe=0, wpIdx=0, boosting=false, eventPlan=[], stay=null;
 let dice_t=-1, dice_start={}, dice_value=1, rideTime=0;
 let laneX=0, steer=0, jumpY=0, jumpV=0, wheelieT=0;
+let obsT=0, crashShake=0;
 const RIDE_SECS=26;
 const log = JSON.parse(localStorage.getItem('dicetrips')||'[]');
 
@@ -357,6 +363,7 @@ function showStart(){
    <p>Start: <b>12 Paddock Lane, Tokai</b> 🏠 — Brad & Tia, helmets on! Roll 1–6 and we ride for roughly an hour to a one-night stay.</p>
    <div>${ROUTES.map(r=>`<span class="chip">${r.n} ${r.emoji} ${r.name}</span>`).join('')}</div>
    <p class="warn">🎮 Keyboard: ← / → or A / D steer · <b>Space jumps</b> (hold Shift to boost) · Phone: swipe left/right to steer, tap to jump.</p>
+   <p class="warn">🪨 Watch the road: boulders, taxis, tortoises &amp; potholes — crash and the trip restarts from Tokai!</p>
    <button class="btn" id="roll">🎲 ROLL THE DICE!</button>${past}`;
   $('roll').onclick=rollDice;
 }
@@ -401,18 +408,49 @@ function startRide(){
   state='riding'; p=0; wpIdx=0; setTheme(route);
   document.documentElement.style.setProperty('--accent',route.accent);
   diceStage.visible=false; rideWorld.visible=true; panel.style.display='none'; tripEntry=null;
+  while(obstacleGroup.children.length) obstacleGroup.remove(obstacleGroup.children[0]); obsT=4; crashShake=0; jumpY=0; jumpV=0; laneX=0;
   $('tracker').style.display='block'; $('ridebtns').style.display='flex';
   // plan events
   eventPlan=[.18,.38,.58,.78].map(x=>({at:x+Math.random()*.08,ev:EVENTS[Math.floor(Math.random()*EVENTS.length)],done:false}));
   const bar=$('track-bar'); bar.querySelectorAll('.wp').forEach(w=>w.remove());
   route.waypoints.forEach((w,i)=>{const d=document.createElement('div'); d.className='wp'+(i===0?' done':''); d.style.left=i/(route.waypoints.length-1)*100+'%'; d.innerHTML=`<span>${w}</span>`; bar.appendChild(d);});
-  toast('🏁 Leaving 12 Paddock Lane — '+route.road);
+  toast('🏁 Leaving 12 Paddock Lane — '+route.road+' · 🪨 watch for hazards!');
   beep(120,.6,'sawtooth',.08,180);
 }
 $('hoot').onclick=()=>{if(state!=='riding')return; vibe+=5; beep(380,.35,'square',.1); toast('📯 BEEP BEEP! +5 vibes'); };
 const boostOn=e=>{boosting=true;e.preventDefault();}, boostOff=()=>boosting=false;
 ['mousedown','touchstart'].forEach(ev=>$('boost').addEventListener(ev,boostOn));
 ['mouseup','mouseleave','touchend'].forEach(ev=>$('boost').addEventListener(ev,boostOff));
+/* ---------- ROAD OBSTACLES ---------- */
+const obstacleGroup=new THREE.Group(); rideWorld.add(obstacleGroup);
+function emojiTex(t){ const c=document.createElement('canvas'); c.width=c.height=128; const g=c.getContext('2d');
+  g.font='96px system-ui'; g.textAlign='center'; g.textBaseline='middle'; g.fillText(t,64,68); return new THREE.CanvasTexture(c); }
+const OBST=[
+  {t:'🪨', h:1.4, w:.95, name:'a boulder', hint:'steer around it'},
+  {t:'🚕', h:1.6, w:1.0, name:'a minibus taxi', hint:'steer wide'},
+  {t:'🐢', h:.55, w:.8, name:'a tortoise', hint:'jump or steer'},
+  {t:'🕳️', h:.06, w:.9, name:'a pothole', hint:'jump it'},
+];
+function spawnObstacle(){
+  const r=Math.random(); const o = r<.3?OBST[0] : r<.55?OBST[1] : r<.78?OBST[2] : OBST[3];
+  const sp=new THREE.Sprite(new THREE.SpriteMaterial({map:emojiTex(o.t),transparent:true}));
+  sp.scale.set(1.6,1.6,1); sp.center.set(.5,.2);
+  sp.position.set((Math.random()*2-1)*3.4, o.h/2, -170);
+  sp.userData=o; obstacleGroup.add(sp);
+}
+function crash(o){
+  state='crashed'; crashShake=1; boosting=false; steer=0;
+  beep(90,.7,'sawtooth',.12,-40); setTimeout(()=>beep(60,.5,'sawtooth',.1),250);
+  toast('💥 You hit '+o.name+'! Trip over — safety first.');
+  panel.style.display='block';
+  panel.innerHTML=`<h1>💥 CRASH!</h1>
+   <p>You hit <b>${o.name}</b> on the ${route.road}. Brad &amp; Tia are okay — helmets on, always — but the bike needs a once-over.</p>
+   <p><i>Next time: ${o.hint}.</i></p>
+   <button class="btn" id="retry">🔄 Start the trip over from Tokai</button>
+   <p class="warn">Real riding rule: if you can't avoid it safely, slow down and live to ride another day.</p>`;
+  $('retry').onclick=startRide;
+}
+
 /* ---------- CONTROLS: keyboard + touch ---------- */
 const keyL={ArrowLeft:1,a:1,A:1}, keyR={ArrowRight:1,d:1,D:1};
 function doJump(){ if(state!=='riding')return; if(jumpY<=0.001){ jumpV=7.2; beep(240,.18,'triangle',.07,260);} }
@@ -446,6 +484,13 @@ function updateRide(dt){
   const speedMul = boosting?2.2:1;
   if(state==='riding'){
     p+=dt/RIDE_SECS*speedMul; vibe+=dt*(boosting?2:.4);
+    /* obstacles */
+    obsT-=dt; if(obsT<=0){ spawnObstacle(); obsT=2+Math.random()*2.5; }
+    for(let i=obstacleGroup.children.length-1;i>=0;i--){ const o=obstacleGroup.children[i];
+      o.position.z+=speedMul*40*dt;
+      if(o.position.z>14){ obstacleGroup.remove(o); continue; }
+      if(Math.abs(o.position.z)<1.1 && Math.abs(o.position.x-laneX)<o.userData.w && jumpY<o.userData.h){ obstacleGroup.remove(o); crash(o.userData); }
+    }
     const frac=Math.min(p,1), mins=Math.round(frac*driveMin);
     $('track-fill').style.width=frac*100+'%'; $('track-bike').style.left=frac*100+'%';
     $('s-leg').textContent=route.emoji+' '+route.name; $('s-time').textContent=`⏱️ ${mins}/${driveMin} min`; $('s-km').textContent=`🛣️ ${Math.round(frac*km)}/${km} km`; $('s-vibe').textContent=`✨ ${Math.round(vibe)}`;
@@ -454,7 +499,8 @@ function updateRide(dt){
     eventPlan.forEach(e=>{if(!e.done&&frac>=e.at){e.done=true; vibe+=e.ev[1]; toast(e.ev[0]+'  (+'+e.ev[1]+' vibes)'); beep(500,.1,'triangle',.08);}});
     if(p>=1){state='arriving'; }
   }
-  const speed = state==='arriving' ? Math.max(0,40*(1-(p-1)*3)) : 40*speedMul;
+  const speed = state==='crashed' ? Math.max(0,40*speedMul*(1-8*dt)) : state==='arriving' ? Math.max(0,40*(1-(p-1)*3)) : 40*speedMul;
+  if(state==='crashed'){ crashShake=Math.max(0,crashShake-dt*.6); }
   if(state==='arriving'){p+=dt/RIDE_SECS; if(speed<=.5){arrive();}}
   const d=speed*dt;
   sceneryItems.forEach(o=>{o.position.z+=d*(o.userData.mtn?.3:1); if(o.position.z>14){o.position.z-=170; if(!o.userData.mtn) o.position.x=o.userData.x*(.8+Math.random()*.4);}});
@@ -469,7 +515,7 @@ function updateRide(dt){
   bike.rotation.z=lean; bike.position.x=laneX+Math.sin(rideTime*.5)*.25;
   bike.position.y=jumpY+Math.sin(rideTime*18)*.012*(speed>1);
   const wheelie=Math.max(0,-jumpV*.02); bike.rotation.x=-wheelie*.5;
-  camera.position.set(bike.position.x*.6+Math.sin(rideTime*.3)*.8, 3.1+jumpY*.45+(boosting?-.3:0), 7.5-(boosting?1:0));
+  camera.position.set(bike.position.x*.6+Math.sin(rideTime*.3)*.8+(crashShake?(Math.random()-.5)*crashShake:0), 3.1+jumpY*.45+(boosting?-.3:0), 7.5-(boosting?1:0));
   camera.lookAt(bike.position.x*.5,1.3+jumpY*.4,-5); camera.fov=55+(boosting?10:0); camera.updateProjectionMatrix();
   sea.position.z=0;
 }
@@ -545,7 +591,7 @@ const clock=new THREE.Clock();
 function frame(){
   requestAnimationFrame(frame);
   const dt=Math.min(clock.getDelta(),.05), t=clock.elapsedTime;
-  if(rideWorld.visible && (state==='riding'||state==='arriving'||state==='arrived')) updateRide(dt);
+  if(rideWorld.visible && (state==='riding'||state==='arriving'||state==='arrived'||state==='crashed')) updateRide(dt);
   if(diceStage.visible){
     updateDice(dt);
     const a=t*.15; camera.position.set(Math.sin(a)*3,9.5,Math.cos(a)*3+10); camera.lookAt(0,0,0);
