@@ -342,6 +342,7 @@ const $=id=>document.getElementById(id);
 const panel=$('panel'), toastEl=$('toast');
 let platform='airbnb', state='start', route=null, driveMin=0, km=0, p=0, vibe=0, wpIdx=0, boosting=false, eventPlan=[], stay=null;
 let dice_t=-1, dice_start={}, dice_value=1, rideTime=0;
+let laneX=0, steer=0, jumpY=0, jumpV=0, wheelieT=0;
 const RIDE_SECS=26;
 const log = JSON.parse(localStorage.getItem('dicetrips')||'[]');
 
@@ -355,6 +356,7 @@ function showStart(){
   panel.innerHTML=`<h1>🎲 Where will the dice send us?</h1>
    <p>Start: <b>12 Paddock Lane, Tokai</b> 🏠 — Brad & Tia, helmets on! Roll 1–6 and we ride for roughly an hour to a one-night stay.</p>
    <div>${ROUTES.map(r=>`<span class="chip">${r.n} ${r.emoji} ${r.name}</span>`).join('')}</div>
+   <p class="warn">🎮 Keyboard: ← / → or A / D steer · <b>Space jumps</b> (hold Shift to boost) · Phone: swipe left/right to steer, tap to jump.</p>
    <button class="btn" id="roll">🎲 ROLL THE DICE!</button>${past}`;
   $('roll').onclick=rollDice;
 }
@@ -389,6 +391,7 @@ function onRolled(){
    <h1>${route.emoji} ${route.name}</h1>
    <p><b>${route.road}</b><br><i>${route.vibe}</i></p>
    <p>⏱️ Ride time: <b>${driveMin} min</b> (~${km} km). Total adventure: <b>1 night</b>.</p>
+   <p class="warn">🎮 You steer on the way: ← / → or A / D · Space = jump · hold Shift = boost · Phone: swipe to steer, tap to jump.</p>
    <button class="btn" id="go">🏍️ Fire up the bike!</button>
    <button class="btn alt small" id="reroll">🎲 Roll again (cheat!)</button>`;
   $('go').onclick=startRide; $('reroll').onclick=()=>{panel.style.display='none';rollDice();};
@@ -410,8 +413,33 @@ $('hoot').onclick=()=>{if(state!=='riding')return; vibe+=5; beep(380,.35,'square
 const boostOn=e=>{boosting=true;e.preventDefault();}, boostOff=()=>boosting=false;
 ['mousedown','touchstart'].forEach(ev=>$('boost').addEventListener(ev,boostOn));
 ['mouseup','mouseleave','touchend'].forEach(ev=>$('boost').addEventListener(ev,boostOff));
-addEventListener('keydown',e=>{if(e.code==='Space')boosting=true; if(e.key==='h')$('hoot').click();});
-addEventListener('keyup',e=>{if(e.code==='Space')boosting=false;});
+/* ---------- CONTROLS: keyboard + touch ---------- */
+const keyL={ArrowLeft:1,a:1,A:1}, keyR={ArrowRight:1,d:1,D:1};
+function doJump(){ if(state!=='riding')return; if(jumpY<=0.001){ jumpV=7.2; beep(240,.18,'triangle',.07,260);} }
+addEventListener('keydown',e=>{
+  if(keyL[e.key]||keyR[e.key]){steer=keyR[e.key]?1:-1; e.preventDefault();}
+  if(e.code==='Space'){ if(state==='riding'){doJump();} else {boosting=true;} e.preventDefault(); }
+  if(e.code==='ShiftLeft'||e.code==='ShiftRight')boosting=true;
+  if(e.key==='h')$('hoot').click();
+});
+addEventListener('keyup',e=>{
+  if(keyL[e.key]||keyR[e.key])steer=0;
+  if(e.code==='Space')boosting=false;
+  if(e.code==='ShiftLeft'||e.code==='ShiftRight')boosting=false;
+});
+/* touch: swipe left/right to steer (held while swiping), tap to jump */
+let tStart=null, tSteer=0;
+const cv=renderer.domElement;
+cv.addEventListener('touchstart',e=>{ const t0=e.changedTouches[0]; tStart={x:t0.clientX,y:t0.clientY,moved:false,t:Date.now()}; },{passive:true});
+cv.addEventListener('touchmove',e=>{
+  if(!tStart)return; const t0=e.changedTouches[0], dx=t0.clientX-tStart.x, dy=t0.clientY-tStart.y;
+  if(Math.abs(dx)>28){ tStart.moved=true; tSteer=dx>0?1:-1; steer=tSteer; }
+  if(Math.abs(dy)>60){ /* swipe up = jump */ if(dy<0&&state==='riding')doJump(); tStart.moved=true; }
+},{passive:true});
+cv.addEventListener('touchend',()=>{
+  if(tStart&&!tStart.moved&&Date.now()-tStart.t<260)doJump();
+  if(tSteer)steer=0; tSteer=0; tStart=null;
+},{passive:true});
 
 function updateRide(dt){
   rideTime+=dt;
@@ -433,10 +461,16 @@ function updateRide(dt){
   dashes.forEach(m=>{m.position.z+=d; if(m.position.z>12)m.position.z-=240;});
   clouds.forEach(c=>{c.position.z+=d*.05+dt*.5; if(c.position.z>20)c.position.z=-200;});
   wheels.forEach(w=>w.rotation.x-=speed*dt*2.4);
-  bike.rotation.z=Math.sin(rideTime*.9)*.07; bike.position.x=Math.sin(rideTime*.5)*.4;
-  bike.position.y=Math.sin(rideTime*18)*.012*(speed>1);
-  camera.position.set(bike.position.x*.5+Math.sin(rideTime*.3)*.8, 3.1+(boosting?-.3:0), 7.5-(boosting?1:0));
-  camera.lookAt(bike.position.x*.4,1.3,-5); camera.fov=55+(boosting?10:0); camera.updateProjectionMatrix();
+  /* --- steering + jump --- */
+  if(state==='riding'){ laneX+=steer*dt*7; laneX=Math.max(-3.4,Math.min(3.4,laneX)); }
+  else steer=0;
+  if(jumpV||jumpY>0){ jumpV-=22*dt; jumpY=Math.max(0,jumpY+jumpV*dt); if(jumpY===0)jumpV=0; }
+  const lean=-steer*.32+Math.sin(rideTime*.9)*.05;
+  bike.rotation.z=lean; bike.position.x=laneX+Math.sin(rideTime*.5)*.25;
+  bike.position.y=jumpY+Math.sin(rideTime*18)*.012*(speed>1);
+  const wheelie=Math.max(0,-jumpV*.02); bike.rotation.x=-wheelie*.5;
+  camera.position.set(bike.position.x*.6+Math.sin(rideTime*.3)*.8, 3.1+jumpY*.45+(boosting?-.3:0), 7.5-(boosting?1:0));
+  camera.lookAt(bike.position.x*.5,1.3+jumpY*.4,-5); camera.fov=55+(boosting?10:0); camera.updateProjectionMatrix();
   sea.position.z=0;
 }
 
