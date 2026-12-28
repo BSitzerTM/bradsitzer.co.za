@@ -3,18 +3,18 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Wedding Venues — Marriage Planning</title>
-<meta name="description" content="Wedding venues that won't keep you waiting. Capacity, location, catering, availability, and pricing." />
-<link rel="canonical" href="https://bradsitzer.co.za/marriage-planning/wedding-not-waiting-venues/" />
+<title>Reverse Engineer to Goals — Marriage Planning</title>
+<meta name="description" content="Start from your desired future and work backwards — milestones, timeline, and action steps." />
+<link rel="canonical" href="https://bradsitzer.co.za/marriage-planning/reverse-engineer-goals/" />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#0f6f78" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Brad Sitzer" />
-<meta property="og:title" content="Wedding Not Not Waiting Venues — Marriage Planning" />
-<meta property="og:description" content="Wedding venues with quick availability, capacity, location, catering, and pricing." />
-<meta property="og:url" content="https://bradsitzer.co.za/marriage-planning/wedding-not-waiting-venues/" />
-<meta property="og:image" content="../../images/web/hero-neighbours.jpg" />
-<link rel="icon" href="../../../images/favicon.ico" />
+<meta property="og:title" content="Reverse Engineer to Goals — Marriage Planning" />
+<meta property="og:description" content="Start from your desired future and work backwards to your goals." />
+<meta property="og:url" content="https://bradsitzer.co.za/marriage-planning/reverse-engineer-goals/" />
+<meta property="og:image" content="https://picsum.photos/seed/goals-og/1200/630" />
+<link rel="icon" href="../../images/favicon.ico" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -58,7 +58,7 @@ section.alt{background:var(--sand-2)}
 .head{max-width:720px;margin-bottom:40px}
 
 /* ── Pinterest collage ── */
-.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));grid-auto-rows:masonry;gap:16px;margin-bottom:48px}
+.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));grid-auto-rows:masonry;gap:16px;margin-bottom:48px}
 .collage-item{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;height:100%}
 .collage-item .art{position:relative;height:220px;overflow:hidden}
 .collage-item .art img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
@@ -85,8 +85,23 @@ section.alt{background:var(--sand-2)}
 .back:hover{color:var(--coral)}
 .back::before{content:"←";color:var(--teal)}
 
+/* ── Timeline ── */
+.timeline{list-style:none;margin:0;padding:0;position:relative;margin-bottom:48px}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 34px 46px}
+.timeline li::before{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--sand-2)}
+.tl-item{display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:start}
+.tl-item img{border-radius:14px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.when{font:600 .85rem var(--sans);color:var(--coral);letter-spacing:.04em}
+.tl-item p{color:var(--ink-2);margin:.3em 0 0}
+.tl-item h4{margin:0 0 6px;color:var(--ink);font-family:var(--serif)}
+
 /* ── Responsive ── */
-@media (max-width:960px){.info-grid{grid-template-columns:1fr}}
+@media (max-width:960px){
+  .info-grid{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr}
+  .tl-item img{max-width:360px}
+}
 @media (max-width:760px){
   .menu-btn{display:block}
   nav.main{position:absolute;left:0;right:0;top:64px;background:var(--sand);border-bottom:1px solid var(--line);display:none}
@@ -122,117 +137,158 @@ section.alt{background:var(--sand-2)}
     <div class="wrap">
       <a class="back" href="../index.html">Back to Marriage Planning</a>
       <div class="head">
-        <span class="eyebrow">Wedding Not Not Waiting Venues</span>
-        <h1>Venues ready when you are</h1>
-        <p class="lede">Wedding venues with short waitlists — capacity, location, catering, availability, and pricing.</p>
+        <span class="eyebrow">Reverse Engineer to Goals</span>
+        <h1>Start from your future</span>
+        <p class="lede">Start from your desired future and work backwards — milestones, timeline, and action steps.</p>
       </div>
 
-      <h2>Venues</h2>
+      <h2>Vision board</h2>
       <div class="collage">
         <a class="collage-item" href="#" target="_blank" rel="noopener">
           <div class="art">
-            <img src="../../images/web/salt-church.jpg" alt="Beach venue" />
-            <span class="badge">Muizenberg beach</span>
+            <img src="https://picsum.photos/seed/goal-home/500/333" alt="Home goal" />
+            <span class="badge">Home</span>
           </div>
           <div class="body">
-            <h3>Seafront pavilion</h3>
-            <p>120 guests · in-house catering · available next month</p>
-            <span class="link">View venue →</span>
+            <h3>Buy a home</h3>
+            <p>Deposit, bond, neighbourhood, timeline</p>
+            <span class="link">Plan →</span>
           </div>
         </a>
         <a class="collage-item" href="#" target="_blank" rel="noopener">
           <div class="art">
-            <img src="../../images/web/rocklands-community.jpg" alt="Community hall" />
-            <span class="badge">Mitchells Plain</span>
+            <img src="https://picsum.photos/seed/goal-travel/500/333" alt="Travel goal" />
+            <span class="badge">Travel</span>
           </div>
           <div class="body">
-            <h3>Community hall &amp; garden</h3>
-            <p>80 guests · bring your own caterer · flexible dates</p>
-            <span class="link">View venue →</span>
+            <h3>Travel together</h3>
+            <p>Destinations, budget, timing, bucket list</p>
+            <span class="link">Plan →</span>
           </div>
         </a>
         <a class="collage-item" href="#" target="_blank" rel="noopener">
           <div class="art">
-            <img src="../../images/web/binnekring.jpg" alt="Wine estate" />
-            <span class="badge">Stellenbosch</span>
+            <img src="https://picsum.photos/seed/goal-career/500/333" alt="Career goal" />
+            <span class="badge">Career</span>
           </div>
           <div class="body">
-            <h3>Wine estate lawn</h3>
-            <p>150 guests · on-site catering · weekend availability</p>
-            <span class="link">View venue →</span>
+            <h3>Career growth</h3>
+            <p>Promotion, new role, skills, income target</p>
+            <span class="link">Plan →</span>
           </div>
         </a>
         <a class="collage-item" href="#" target="_blank" rel="noopener">
           <div class="art">
-            <img src="../../images/web/philippi-village.jpg" alt="Village green" />
-            <span class="badge">Philippi Village</span>
+            <img src="https://picsum.photos/seed/goal-family/500/333" alt="Family goal" />
+            <span class="badge">Family</span>
           </div>
           <div class="body">
-            <h3>Courtyard event space</h3>
-            <p>100 guests · food trucks welcome · weekday bookings open</p>
-            <span class="link">View venue →</span>
+            <h3>Start a family</h3>
+            <p>Timing, healthcare, education, support</p>
+            <span class="link">Plan →</span>
           </div>
         </a>
         <a class="collage-item" href="#" target="_blank" rel="noopener">
           <div class="art">
-            <img src="../../images/web/school-in-a-box.jpg" alt="Loft space" />
-            <span class="badge">Cape Town CBD</span>
+            <img src="https://picsum.photos/seed/goal-retire/500/333" alt="Retirement goal" />
+            <span class="badge">Retirement</span>
           </div>
           <div class="body">
-            <h3>Industrial loft, city centre</h3>
-            <p>200 guests · preferred caterers · short notice OK</p>
-            <span class="link">View venue →</span>
+            <h3>Early retirement</h3>
+            <p>Savings target, investments, lifestyle</p>
+            <span class="link">Plan →</span>
           </div>
         </a>
         <a class="collage-item" href="#" target="_blank" rel="noopener">
           <div class="art">
-            <img src="../../images/web/abide-collective-residency.jpg" alt="Residency home" />
-            <span class="badge">Muizenberg</span>
+            <img src="https://picsum.photos/seed/goal-give/500/333" alt="Give back goal" />
+            <span class="badge">Give back</span>
           </div>
           <div class="body">
-            <h3>Private residence &amp; garden</h3>
-            <p>60 guests · self-catering · intimate, immediate booking</p>
-            <span class="link">View venue →</span>
+            <h3>Community impact</h3>
+            <p>Volunteering, donations, mentorship</p>
+            <span class="link">Plan →</span>
           </div>
         </a>
       </div>
 
-      <h2>Planning guide</h2>
+      <h2>Reverse engineering framework</h2>
       <div class="info-grid">
         <div class="info-panel">
-          <h3>Budget</h3>
-          <p>Venue hire is typically 10–15% of your total wedding budget. Ask what's included — tables, chairs, linen, sound, and cleanup — before comparing quotes.</p>
+          <h3>Step 1: Define the goal</h3>
+          <p>Be specific about what you want and by when. Make it measurable and meaningful to both of you.</p>
           <ul>
-            <li>Venue hire fee</li>
-            <li>Deposit &amp; cancellation terms</li>
-            <li>Catering minimum (if any)</li>
-            <li>Overtime charges</li>
-            <li>Security &amp; cleaning deposit</li>
+            <li>What does success look like?</li>
+            <li>Target date</li>
+            <li>Why this matters to both of you</li>
+            <li>How you'll know you've achieved it</li>
           </ul>
         </div>
         <div class="info-panel">
-          <h3>Location</h3>
-          <p>Pick a venue easy for guests to reach, with parking or transport nearby. Consider accommodation options for out-of-town guests and the ceremony-to-reception travel time.</p>
+          <h3>Step 2: Work backwards</h3>
+          <p>Start from the end date and identify what needs to be true at each stage leading back to today.</p>
           <ul>
-            <li>Parking or shuttle access</li>
-            <li>Nearby guest accommodation</li>
-            <li>Ceremony &amp; reception on site</li>
-            <li>Loading access for vendors</li>
-            <li>Noise / curfew rules</li>
+            <li>Milestone 6 months before</li>
+            <li>Milestone 3 months before</li>
+            <li>Milestone 1 month before</li>
+            <li>First step this month</li>
           </ul>
         </div>
         <div class="info-panel">
-          <h3>Key characteristics</h3>
-          <p>Look for capacity that fits your guest list, flexible catering, indoor/outdoor options, and availability that matches your timeline.</p>
+          <h3>Step 3: Break into actions</h3>
+          <p>Turn each milestone into concrete, actionable steps with owners and deadlines.</p>
           <ul>
-            <li>Guest capacity (seated/standing)</li>
-            <li>Catering: in-house or external</li>
-            <li>Indoor + outdoor space</li>
-            <li>Availability date</li>
-            <li>Booking lead time</li>
+            <li>Specific actions</li>
+            <li>Who's responsible</li>
+            <li>Deadline</li>
+            <li>Resources needed</li>
           </ul>
         </div>
       </div>
+
+      <h2>Goal timeline</h2>
+      <ol class="timeline">
+        <li>
+          <div class="tl-item">
+            <div>
+              <span class="when">Today</span>
+              <h4>Define your vision</h4>
+              <p>Write down your shared goals, values, and the future you want to build together.</p>
+            </div>
+            <img src="https://picsum.photos/seed/goal-timeline-1/600/400" alt="Define vision" loading="lazy" width="960" height="640" />
+          </div>
+        </li>
+        <li>
+          <div class="tl-item">
+            <div>
+              <span class="when">Month 1–3</span>
+              <h4>Set foundations</h4>
+              <p>Open joint accounts, set up tracking, identify first milestones and actions.</p>
+            </div>
+            <img src="https://picsum.photos/seed/goal-timeline-2/600/400" alt="Set foundations" loading="lazy" width="960" height="640" />
+          </div>
+        </li>
+        <li>
+          <div class="tl-item">
+            <div>
+              <span class="when">Month 4–12</span>
+              <h4>Execute milestones</h4>
+              <p>Work through your backwards-planned milestones, reviewing progress monthly.</p>
+            </div>
+            <img src="https://picsum.photos/seed/goal-timeline-3/600/400" alt="Execute milestones" loading="lazy" width="960" height="640" />
+          </div>
+        </li>
+        <li>
+          <div class="tl-item">
+            <div>
+              <span class="when">Year 2+</span>
+              <h4>Review &amp; adjust</h4>
+              <p>Review annually, adjust for life changes, set new goals as you achieve old ones.</p>
+            </div>
+            <img src="https://picsum.photos/seed/goal-timeline-4/600/400" alt="Review and adjust" loading="lazy" width="960" height="640" />
+          </div>
+        </li>
+      </ol>
     </div>
   </section>
 </main>

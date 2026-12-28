@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Wedding Planning — Marriage Planning</title>
+<meta name="description" content="Wedding planning board: rings, venues, music, key roles, finance tracker, and hopes &amp; dreams tracker." />
+<link rel="canonical" href="https://bradsitzer.co.za/marriage-planning/wedding-planning/" />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0f6f78" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Brad Sitzer" />
+<meta property="og:title" content="Wedding Planning — Marriage Planning" />
+<meta property="og:description" content="Plan your wedding: rings, venues, music, key roles, finance tracker, hopes &amp; dreams." />
+<meta property="og:url" content="https://bradsitzer.co.za/marriage-planning/wedding-planning/" />
+<meta property="og:image" content="https://picsum.photos/seed/wedding-og/1200/630" />
+<link rel="icon" href="../../images/favicon.ico" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --sand:#fbf6ee;--sand-2:#f3eadb;--ink:#1d2733;--ink-2:#4a5664;--line:#e6dccb;
+  --teal:#0f6f78;--coral:#e4573f;--sun:#f2b33d;--sky:#2f6fd0;--mint:#3aa585;--white:#fff;
+  --radius:18px;--shadow:0 10px 30px rgba(29,39,51,.08);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--sand);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--teal);text-decoration:none}
+a:hover{color:var(--coral)}
+.wrap{width:min(1120px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--serif);line-height:1.15;margin:0 0 .4em;letter-spacing:-.01em}
+h1{font-size:clamp(2.2rem,5vw,3.6rem)}
+h2{font-size:clamp(1.8rem,3.5vw,2.6rem)}
+h3{font-size:1.3rem}
+p{margin:0 0 1em}
+.eyebrow{display:inline-block;font:600 .8rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:14px}
+.lede{font-size:1.15rem;color:var(--ink-2);max-width:62ch}
+.huts{display:flex;height:8px}.huts span{flex:1}
+.huts span:nth-child(1){background:var(--coral)}.huts span:nth-child(2){background:var(--sun)}.huts span:nth-child(3){background:var(--mint)}.huts span:nth-child(4){background:var(--sky)}.huts span:nth-child(5){background:var(--teal)}
+header.site{position:sticky;top:0;z-index:20;background:rgba(251,246,238,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font:700 1.25rem var(--serif);color:var(--ink);text-decoration:none}
+.brand b{color:var(--coral)}
+nav.main ul{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+nav.main a{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem}
+nav.main a:hover{color:var(--coral)}
+.menu-btn{display:none;background:none;border:1px solid var(--line);border-radius:10px;padding:8px 12px;font:600 .9rem var(--sans);color:var(--ink);cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid transparent;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--coral);color:#fff}.btn.primary:hover{color:#fff;background:#cf4732}
+.btn.ghost{border-color:var(--ink);color:var(--ink)}.btn.ghost:hover{background:var(--ink);color:var(--sand)}
+section.block{padding:84px 0}
+section.alt{background:var(--sand-2)}
+.head{max-width:720px;margin-bottom:40px}
+
+/* ── Pinterest collage ── */
+.collage{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));grid-auto-rows:masonry;gap:16px;margin-bottom:48px}
+.collage-item{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;height:100%}
+.collage-item .art{position:relative;height:220px;overflow:hidden}
+.collage-item .art img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.collage-item:hover .art img{transform:scale(1.06)}
+.collage-item .art .badge{
+  position:absolute;top:10px;left:10px;background:rgba(255,255,255,.85);color:var(--ink);
+  font:600 .75rem var(--sans);padding:4px 10px;border-radius:999px;border:1px solid var(--line)
+}
+.collage-item .body{padding:14px 16px 16px;flex:1;display:flex;flex-direction:column}
+.collage-item h3{font-size:1rem;margin:0 0 6px;color:var(--ink)}
+.collage-item p{color:var(--ink-2);font-size:.86rem;margin:0 0 10px;flex:1}
+.collage-item .link{font-weight:600;color:var(--teal)}
+.collage-item .link:hover{color:var(--coral);text-decoration:underline}
+
+/* ── Planning info panels ── */
+.info-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.info-panel{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+.info-panel h3{font-size:1.15rem;color:var(--teal);margin-bottom:12px}
+.info-panel p{color:var(--ink-2);font-size:.93rem;margin:0 0 10px}
+.info-panel ul{list-style:none;padding:0;margin:0;color:var(--ink-2);font-size:.93rem}
+.info-panel li{margin:0 0 6px;padding-left:18px;position:relative}
+.info-panel li::before{content:"•";position:absolute;left:0;color:var(--coral);font-weight:bold}
+.back{display:inline-flex;align-items:center;gap:8px;margin-bottom:24px;color:var(--ink-2);font-weight:500}
+.back:hover{color:var(--coral)}
+.back::before{content:"←";color:var(--teal)}
+
+/* ── Timeline ── */
+.timeline{list-style:none;margin:0;padding:0;position:relative;margin-bottom:48px}
+.timeline::before{content:"";position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.timeline li{position:relative;padding:0 0 34px 46px}
+.timeline li::before{content:"";position:absolute;left:4px;top:6px;width:16px;height:16px;border-radius:50%;background:var(--coral);box-shadow:0 0 0 4px var(--sand-2)}
+.tl-item{display:grid;grid-template-columns:1fr 200px;gap:24px;align-items:start}
+.tl-item img{border-radius:14px;aspect-ratio:3/2;object-fit:cover;width:100%}
+.when{font:600 .85rem var(--sans);color:var(--coral);letter-spacing:.04em}
+.tl-item p{color:var(--ink-2);margin:.3em 0 0}
+.tl-item h4{margin:0 0 6px;color:var(--ink);font-family:var(--serif)}
+
+/* ── Responsive ── */
+@media (max-width:960px){
+  .info-grid{grid-template-columns:1fr}
+  .tl-item{grid-template-columns:1fr}
+  .tl-item img{max-width:360px}
+}
+@media (max-width:760px){
+  .menu-btn{display:block}
+  nav.main{position:absolute;left:0;right:0;top:64px;background:var(--sand);border-bottom:1px solid var(--line);display:none}
+  nav.main.open{display:block}
+  nav.main ul{flex-direction:column;gap:0;padding:8px 20px 16px}
+  nav.main a{display:block;padding:12px 0;border-bottom:1px solid var(--line)}
+  section.block{padding:60px 0}
+}
+</style>
+</head>
+<body>
+<div class="huts" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<header class="site">
+  <div class="wrap bar">
+    <a class="brand" href="../../index.html">Brad <b>Sitzer</b></a>
+    <div class="bar-right">
+      <button class="menu-btn" aria-expanded="false" aria-controls="nav">Menu</button>
+      <nav class="main" id="nav" aria-label="Main">
+        <ul>
+          <li><a href="../../index.html#about">About</a></li>
+          <li><a href="../../index.html#now">Now</a></li>
+          <li><a href="../../index.html#journey">Journey</a></li>
+          <li><a href="../../index.html#play">Play</a></li>
+          <li><a href="../../index.html#give">Give</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="block alt">
+    <div class="wrap">
+      <a class="back" href="../index.html">Back to Marriage Planning</a>
+      <div class="head">
+        <span class="eyebrow">Wedding Planning</span>
+        <h1>Plan your wedding</h1>
+        <p class="lede">Wedding planning board: rings, venues, music, key roles, finance tracker, and hopes &amp; dreams tracker.</p>
+      </div>
+
+      <h2>Planning board</h2>
+      <div class="collage">
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/wed-ring/500/333" alt="Wedding rings" />
+            <span class="badge">Ring</span>
+          </div>
+          <div class="body">
+            <h3>Ring</h3>
+            <p>Engagement rings, wedding bands, engraving, sizing</p>
+            <span class="link">Browse →</span>
+          </div>
+        </a>
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/wed-venue/500/333" alt="Wedding venue" />
+            <span class="badge">Venue</span>
+          </div>
+          <div class="body">
+            <h3>Wedding venues</h3>
+            <p>Ceremony &amp; reception spaces, capacity, catering, availability</p>
+            <span class="link">Browse →</span>
+          </div>
+        </a>
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/wed-music/500/333" alt="Music" />
+            <span class="badge">Music</span>
+          </div>
+          <div class="body">
+            <h3>Music</h3>
+            <p>DJ, band, playlist, ceremony music, sound equipment</p>
+            <span class="link">Browse →</span>
+          </div>
+        </a>
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/wed-roles/500/333" alt="Key roles" />
+            <span class="badge">Key roles</span>
+          </div>
+          <div class="body">
+            <h3>Key roles</h3>
+            <p>Caterer, host, wedding planner, celebrant, photographer, MC</p>
+            <span class="link">Browse →</span>
+          </div>
+        </a>
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/wed-finance/500/333" alt="Finance tracker" />
+            <span class="badge">Finance tracker</span>
+          </div>
+          <div class="body">
+            <h3>Finance tracker</h3>
+            <p>Budget breakdown, quotes, payments, spending log</p>
+            <span class="link">Open tracker →</span>
+          </div>
+        </a>
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/wed-dreams/500/333" alt="Hopes and dreams" />
+            <span class="badge">Hopes &amp; dreams</span>
+          </div>
+          <div class="body">
+            <h3>Hopes &amp; dreams tracker</h3>
+            <p>Pinterest-style ideas board — colours, themes, dresses, décor</p>
+            <span class="link">View board →</span>
+          </div>
+        </a>
+      </div>
+
+      <h2>Wedding timeline</h2>
+      <ol class="timeline">
+        <li>
+          <div class="tl-item">
+            <div>
+              <span class="when">12–9 months</span>
+              <h4>Set budget &amp; book venue</h4>
+              <p>Finalise your total budget, choose your wedding style, and secure the venue and date.</p>
+            </div>
+            <img src="https://picsum.photos/seed/timeline-1/600/400" alt="Setting budget" loading="lazy" width="960" height="640" />
+          </div>
+        </li>
+        <li>
+          <div class="tl-item">
+            <div>
+              <span class="when">9–6 months</span>
+              <h4>Book core vendors</h4>
+              <p>Photographer, celebrant, caterer, attire. Send save-the-dates.</p>
+            </div>
+            <img src="https://picsum.photos/seed/timeline-2/600/400" alt="Booking vendors" loading="lazy" width="960" height="640" />
+          </div>
+        </li>
+        <li>
+          <div class="tl-item">
+            <div>
+              <span class="when">6–3 months</span>
+              <h4>Florals, décor &amp; entertainment</h4>
+              <p>Book flowers, décor, music, cake. Start fittings and send invitations.</p>
+            </div>
+            <img src="https://picsum.photos/seed/timeline-3/600/400" alt="Florals and décor" loading="lazy" width="960" height="640" />
+          </div>
+        </li>
+        <li>
+          <div class="tl-item">
+            <div>
+              <span class="when">3–1 months</span>
+              <h4>Final details</h4>
+              <p>Confirm RSVPs, finalise seating plan, run through the day-of schedule with vendors.</p>
+            </div>
+            <img src="https://picsum.photos/seed/timeline-4/600/400" alt="Final details" loading="lazy" width="960" height="640" />
+          </div>
+        </li>
+        <li>
+          <div class="tl-item">
+            <div>
+              <span class="when">Week of</span>
+              <h4>Wedding week</h4>
+              <p>Rehearsal, final vendor confirmations, pack emergency kit, enjoy the day.</p>
+            </div>
+            <img src="https://picsum.photos/seed/timeline-5/600/400" alt="Wedding week" loading="lazy" width="960" height="640" />
+          </div>
+        </li>
+      </ol>
+
+      <h2>Finance tracker</h2>
+      <div class="info-grid">
+        <div class="info-panel">
+          <h3>Budget categories</h3>
+          <ul>
+            <li>Venue (10–15%)</li>
+            <li>Catering &amp; drinks (30–35%)</li>
+            <li>Attire (8–10%)</li>
+            <li>Photography &amp; video (10%)</li>
+            <li>Flowers &amp; décor (8–10%)</li>
+            <li>Entertainment (5–8%)</li>
+            <li>Rings (2–3%)</li>
+            <li>Stationery (2–3%)</li>
+            <li>Contingency (5%)</li>
+          </ul>
+        </div>
+        <div class="info-panel">
+          <h3>Track every quote</h3>
+          <ul>
+            <li>Vendor name</li>
+            <li>Quote amount</li>
+            <li>Deposit due</li>
+            <li>Final payment due</li>
+            <li>Paid / outstanding</li>
+            <li>Notes</li>
+          </ul>
+        </div>
+        <div class="info-panel">
+          <h3>Payment calendar</h3>
+          <ul>
+            <li>Deposit dates</li>
+            <li>Final balance dates</li>
+            <li>Recurring costs</li>
+            <li>Last-minute expenses</li>
+            <li>Honeymoon fund</li>
+          </ul>
+        </div>
+      </div>
+
+      <h2>Hopes &amp; dreams tracker</h2>
+      <div class="collage">
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/dream-colors/500/333" alt="Colour palette" />
+            <span class="badge">Colours</span>
+          </div>
+          <div class="body">
+            <h3>Colour palette</h3>
+            <p>Teal, coral, sun, sand — your wedding colours</p>
+            <span class="link">Save →</span>
+          </div>
+        </a>
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/dream-dress/500/333" alt="Dress" />
+            <span class="badge">Attire</span>
+          </div>
+          <div class="body">
+            <h3>Dress &amp; suit ideas</h3>
+            <p>Bridal gown, groom's suit, bridal party attire</p>
+            <span class="link">Save →</span>
+          </div>
+        </a>
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/dream-decor/500/333" alt="Décor" />
+            <span class="badge">Décor</span>
+          </div>
+          <div class="body">
+            <h3>Flowers &amp; décor</h3>
+            <p>Bouquets, centrepieces, ceremony arch, aisle décor</p>
+            <span class="link">Save →</span>
+          </div>
+        </a>
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/dream-cake/500/333" alt="Cake" />
+            <span class="badge">Cake</span>
+          </div>
+          <div class="body">
+            <h3>Cake &amp; sweets</h3>
+            <p>Wedding cake design, dessert table, favours</p>
+            <span class="link">Save →</span>
+          </div>
+        </a>
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/dream-photo/500/333" alt="Photography" />
+            <span class="badge">Photos</span>
+          </div>
+          <div class="body">
+            <h3>Photography style</h3>
+            <p>Candid, posed, film, digital, album design</p>
+            <span class="link">Save →</span>
+          </div>
+        </a>
+        <a class="collage-item" href="#" target="_blank" rel="noopener">
+          <div class="art">
+            <img src="https://picsum.photos/seed/dream-vows/500/333" alt="Vows" />
+            <span class="badge">Vows</span>
+          </div>
+          <div class="body">
+            <h3>Vows &amp; readings</h3>
+            <p>Personal vows, ceremony readings, music choices</p>
+            <span class="link">Save →</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h3>Brad Sitzer</h3>
+        <p>Governance trainer and community builder in Muizenberg, Cape Town.</p>
+      </div>
+      <div>
+        <h3>Organisations</h3>
+        <ul>
+          <li><a href="https://techmission.co.za/" target="_blank" rel="noopener">Techmission</a></li>
+          <li><a href="https://grace2learn.co.za/" target="_blank" rel="noopener">Grace2Learn</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Play</h3>
+        <ul>
+          <li><a href="../../powerwalk/">PowerWalk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="copy">&copy; 2026 Brad Sitzer</div>
+  </div>
+</footer>
+<div class="huts" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+<script>
+const b=document.querySelector('.menu-btn'),n=document.getElementById('nav');
+b.addEventListener('click',()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o)});
+n.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{n.classList.remove('open');b.setAttribute('aria-expanded','false')}));
+</script>
+</body>
+</html>
